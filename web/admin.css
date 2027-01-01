@@ -1,0 +1,388 @@
+.admin-area {
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+  container: admin / inline-size;
+}
+.admin-summary {
+  display: flex;
+  align-items: center;
+  margin: 12px 0 26px;
+  gap: clamp(16px, 6cqw, 88px);
+  padding: 12px 0;
+}
+.admin-summary dt,
+.admin-summary dd,
+.admin-endpoint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline: 0;
+  font-size: 13px;
+}
+.admin-summary dt,
+.admin-endpoint > span {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.admin-summary svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+}
+.admin-summary dd {
+  margin-top: 5px;
+  font-weight: 700;
+  font-size: clamp(20px, 4cqw, 28px);
+  font-variant-numeric: tabular-nums;
+}
+.admin-access {
+  margin-bottom: 21px;
+  padding-inline: 18px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-size: 13px;
+}
+.admin-endpoint {
+  gap: 14px;
+  padding-block: 9px;
+  border-bottom: 1px solid #dfe7f4;
+}
+.admin-access code {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.admin-access a,
+.skill-intro,
+.skill-heading,
+.skill-downloads {
+  display: flex;
+  align-items: center;
+}
+.admin-access a {
+  min-height: 36px;
+  gap: 2px;
+  color: var(--blue);
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.admin-access a:not(.secondary):hover {
+  text-decoration: underline;
+}
+.admin-access a svg,
+.skill-heading button svg {
+  width: 15px;
+  height: 15px;
+}
+.admin-endpoint a {
+  margin-inline-start: auto;
+}
+.skill-intro {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding-block: 15px 18px;
+}
+.skill-heading {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.skill-heading > svg {
+  width: 21px;
+  height: 21px;
+  color: var(--blue);
+}
+.skill-heading h2 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.skill-heading button {
+  gap: 2px;
+  min-height: 30px;
+}
+.skill-heading button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.skill-intro p {
+  margin: 3px 0 0 29px;
+  color: #536580;
+  line-height: 1.7;
+}
+.skill-downloads {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.skill-downloads > span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-right: 4px;
+  font-weight: 600;
+}
+.skill-downloads small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.skill-downloads .secondary {
+  gap: 7px;
+  padding-inline: 13px;
+}
+.skill-downloads .secondary:hover {
+  border-color: #aec7fc;
+}
+#skill-setup {
+  margin: 0;
+  padding: 14px 0 16px 20px;
+  border-top: 1px solid #dfe7f4;
+  line-height: 1.9;
+  color: #536580;
+}
+#skill-setup li::marker {
+  color: var(--blue);
+  font-weight: 650;
+}
+@container admin (width < 560px) {
+  .admin-access {
+    padding-inline: 13px;
+  }
+  .admin-endpoint {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-block: 4px 8px;
+    gap: 0 6px;
+  }
+  .admin-endpoint a {
+    grid-area: 1 / 2;
+  }
+  .admin-endpoint code {
+    grid-column: 1;
+  }
+  .admin-endpoint button {
+    justify-self: end;
+  }
+  .skill-intro p {
+    margin-inline-start: 0;
+  }
+  .skill-downloads .secondary {
+    padding-inline: 9px;
+  }
+}
+@container admin (width < 410px) {
+  .skill-downloads > span {
+    flex-basis: 100%;
+  }
+}
+.admin-reference {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.admin-empty > svg {
+  color: var(--blue);
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.35;
+  margin-bottom: 12px;
+}
+.admin-list {
+  width: 100%;
+  text-align: left;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--muted);
+}
+.admin-list tr {
+  border-bottom: 1px solid var(--line);
+}
+.admin-list tbody tr:hover {
+  background-color: var(--tint);
+}
+.admin-list :is(th, td) {
+  padding: 15px 7px;
+  vertical-align: middle;
+  font-weight: 400;
+  text-align: left;
+}
+.admin-list thead th {
+  font-size: 12px;
+  font-weight: 500;
+}
+.admin-list tr > :last-child {
+  width: 104px;
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+.admin-list thead th:last-child {
+  padding-right: 18px;
+}
+.admin-list thead th:nth-last-child(2) {
+  width: 155px;
+}
+.admin-links thead th:nth-child(2) {
+  width: 92px;
+}
+.admin-links thead th:nth-child(3) {
+  width: 128px;
+}
+.admin-agents thead th:nth-child(2) {
+  width: 27%;
+}
+.admin-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.admin-item > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--blue);
+}
+.admin-item > span:last-child,
+.admin-item small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.admin-item small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.admin-kind svg,
+.admin-views svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.admin-views span {
+  display: inline-block;
+  margin-right: 12px;
+}
+.admin-buttons button {
+  vertical-align: middle;
+}
+.admin-buttons .ghost {
+  padding-inline: 10px;
+}
+.admin-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-block: 15px;
+  font-size: 13px;
+}
+.admin-scopes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.admin-scopes legend {
+  padding: 0 0 6px;
+  font-weight: 600;
+}
+.admin-scopes label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 7px;
+  cursor: pointer;
+}
+.admin-scopes strong {
+  font-weight: 500;
+  flex: none;
+}
+.admin-scopes span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.admin-scopes input[type='checkbox'] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--blue);
+}
+@container admin (width < 745px) {
+  .admin-list,
+  .admin-list tbody {
+    display: block;
+  }
+  .admin-list thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .admin-list tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px 12px;
+    padding: 15px 0;
+  }
+  .admin-list :is(th, td) {
+    padding: 0;
+    font-size: 12px;
+  }
+  .admin-list tr > :last-child {
+    grid-area: 1 / 2;
+    width: auto;
+  }
+  .admin-list .admin-date,
+  .admin-list .admin-rights {
+    grid-column: 1 / -1;
+  }
+  .admin-date::before {
+    content: attr(data-label) ' ';
+  }
+  .admin-views {
+    justify-self: end;
+  }
+  .admin-views span:last-child {
+    margin: 0;
+  }
+  .admin-item > span:last-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .admin-item {
+    gap: 8px;
+  }
+  .admin-item small {
+    white-space: normal;
+  }
+  .admin-summary {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .admin-summary dt {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+@container admin (width < 340px) {
+  .skill-heading h2 {
+    font-size: 14px;
+  }
+  .skill-heading > svg {
+    display: none;
+  }
+}
